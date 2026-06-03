@@ -3,7 +3,6 @@
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 import { formatDate } from '@/lib/utils/date';
-import { cn } from '@/lib/utils/cn';
 
 interface OverdueTask {
   id: string;

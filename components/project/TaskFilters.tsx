@@ -4,7 +4,6 @@ import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useCallback } from 'react';
 import { cn } from '@/lib/utils/cn';
 import { ALL_STATUSES, STATUS_CONFIG } from '@/lib/utils/task-status';
-import type { TaskStatus } from '@/lib/types/supabase';
 
 interface Member {
   id: string;

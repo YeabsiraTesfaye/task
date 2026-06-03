@@ -1,7 +1,6 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { StatusBadge } from './StatusBadge';
 import { AssigneePicker } from './AssigneePicker';
 import { ALL_STATUSES, STATUS_CONFIG } from '@/lib/utils/task-status';
 import { formatDate, isOverdue, getDueDateLabel } from '@/lib/utils/date';
