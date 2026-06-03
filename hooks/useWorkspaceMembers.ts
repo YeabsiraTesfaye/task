@@ -10,16 +10,16 @@ interface Member {
 }
 
 async function fetchMembers(workspaceId: string): Promise<Member[]> {
-  const supabase = createClient();
-  const { data, error } = await supabase
+  const supabase: any = createClient();
+  const { data, error }: { data: any; error: any } = await supabase
     .from('workspace_members')
     .select('profiles(id, full_name, avatar_url)')
     .eq('workspace_id', workspaceId);
 
   if (error) throw error;
   return (data ?? [])
-    .map((m) => m.profiles)
-    .filter((p): p is Member => p !== null);
+    .map((m: any) => m.profiles)
+    .filter((p: any): p is Member => p !== null);
 }
 
 export function useWorkspaceMembers(workspaceId: string): {

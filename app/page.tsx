@@ -1,5 +1,6 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
+import { Database } from '@/lib/types/supabase';
 
 export default async function HomePage() {
   const supabase = createClient();

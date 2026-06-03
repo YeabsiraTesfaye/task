@@ -15,7 +15,7 @@ export default async function ProjectPage({ params, searchParams }: ProjectPageP
   if (!user) redirect('/auth/login');
 
   // Fetch project (RLS ensures access)
-  const { data: project, error: projectError } = await supabase
+  const { data: project, error: projectError }: any = await supabase
     .from('projects')
     .select('id, name, description, workspace_id')
     .eq('id', params.projectId)
@@ -40,36 +40,43 @@ export default async function ProjectPage({ params, searchParams }: ProjectPageP
   }
 
   // Fetch profiles for all unique assignees
-  const assigneeIds = [...new Set((tasks ?? []).map((t) => t.assignee_id).filter(Boolean))] as string[];
-  const { data: profiles } = assigneeIds.length
+  const assigneeIds = Array.from(
+    new Set(
+      (tasks ?? [])
+        .map((t: any) => t.assignee_id)
+        .filter(Boolean)
+    )
+  ) as string[];
+
+  const { data: profiles }: { data: any } = assigneeIds.length
     ? await supabase
-        .from('profiles')
-        .select('id, full_name, avatar_url')
-        .in('id', assigneeIds)
+      .from('profiles')
+      .select('id, full_name, avatar_url')
+      .in('id', assigneeIds)
     : { data: [] };
 
   // Fetch workspace member IDs, then their profiles — split to avoid PGRST125
-  const { data: memberRows } = await supabase
+  const { data: memberRows }: { data: any } = await supabase
     .from('workspace_members')
     .select('user_id')
     .eq('workspace_id', params.workspaceId);
 
-  const memberIds = (memberRows ?? []).map((m) => m.user_id);
+  const memberIds = (memberRows ?? []).map((m: any) => m.user_id);
 
-  const { data: memberProfileRows } = memberIds.length
+  const { data: memberProfileRows }: { data: any } = memberIds.length
     ? await supabase
-        .from('profiles')
-        .select('id, full_name, avatar_url')
-        .in('id', memberIds)
+      .from('profiles')
+      .select('id, full_name, avatar_url')
+      .in('id', memberIds)
     : { data: [] };
 
   const memberProfiles = memberProfileRows ?? [];
 
   // Join assignee data onto tasks
-  const tasksWithAssignees: TaskWithAssignee[] = (tasks ?? []).map((task) => ({
+  const tasksWithAssignees: TaskWithAssignee[] = (tasks ?? []).map((task: any) => ({
     ...task,
     assignee: task.assignee_id
-      ? (profiles ?? []).find((p) => p.id === task.assignee_id) ?? null
+      ? (profiles ?? []).find((p: any) => p.id === task.assignee_id) ?? null
       : null,
   }));
 

@@ -21,17 +21,17 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     .select('workspace_id')
     .eq('user_id', user.id);
 
-  const workspaceIds = (memberships ?? []).map((m) => m.workspace_id);
+  const workspaceIds = (memberships ?? []).map((m: any) => m.workspace_id);
 
   const { data: workspacesData } = workspaceIds.length
     ? await supabase
-        .from('workspaces')
-        .select('id, name, created_at')
-        .in('id', workspaceIds)
-        .order('name')
+      .from('workspaces')
+      .select('id, name, created_at')
+      .in('id', workspaceIds)
+      .order('name')
     : { data: [] };
 
-  const workspaces = workspacesData ?? [];
+  const workspaces: any = workspacesData ?? [];
 
   // Determine active workspace
   const activeWorkspaceId = searchParams.workspace ?? workspaces[0]?.id;
@@ -47,7 +47,7 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
     );
   }
 
-  const activeWorkspace = workspaces.find((w) => w.id === activeWorkspaceId);
+  const activeWorkspace = workspaces.find((w: any) => w.id === activeWorkspaceId);
 
   // Get projects with task counts
   const { data: projects, error } = await supabase
@@ -68,16 +68,16 @@ export default async function DashboardPage({ searchParams }: DashboardPageProps
   const { data: taskRows } = await supabase
     .from('tasks')
     .select('project_id, status')
-    .in('project_id', (projects ?? []).map((p) => p.id));
+    .in('project_id', (projects ?? []).map((p: any) => p.id));
 
-  const projectsWithCounts: ProjectWithTaskCounts[] = (projects ?? []).map((p) => {
-    const tasks = (taskRows ?? []).filter((t) => t.project_id === p.id);
+  const projectsWithCounts: ProjectWithTaskCounts[] = (projects ?? []).map((p: any) => {
+    const tasks = (taskRows ?? []).filter((t: any) => t.project_id === p.id);
     return {
       ...p,
       task_counts: {
-        todo: tasks.filter((t) => t.status === 'todo').length,
-        in_progress: tasks.filter((t) => t.status === 'in_progress').length,
-        done: tasks.filter((t) => t.status === 'done').length,
+        todo: tasks.filter((t: any) => t.status === 'todo').length,
+        in_progress: tasks.filter((t: any) => t.status === 'in_progress').length,
+        done: tasks.filter((t: any) => t.status === 'done').length,
         total: tasks.length,
       },
     };

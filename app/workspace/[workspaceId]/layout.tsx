@@ -7,22 +7,22 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) redirect('/auth/login');
 
-  const { data: memberships } = await supabase
+  const { data: memberships }: { data: any } = await supabase
     .from('workspace_members')
     .select('workspace_id')
     .eq('user_id', user.id);
 
-  const workspaceIds = (memberships ?? []).map((m) => m.workspace_id);
+  const workspaceIds = (memberships ?? []).map((m: any) => m.workspace_id);
 
-  const { data: workspacesData } = workspaceIds.length
+  const { data: workspacesData }: { data: any } = workspaceIds.length
     ? await supabase
-        .from('workspaces')
-        .select('id, name')
-        .in('id', workspaceIds)
-        .order('name')
+      .from('workspaces')
+      .select('id, name')
+      .in('id', workspaceIds)
+      .order('name')
     : { data: [] };
 
-  const { data: profile } = await supabase
+  const { data: profile }: { data: any } = await supabase
     .from('profiles')
     .select('full_name, avatar_url')
     .eq('id', user.id)

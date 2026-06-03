@@ -22,8 +22,8 @@ export function NewProjectModal({ workspaceId, isFirstWorkspace }: NewProjectMod
     setLoading(true);
     setError(null);
 
-    const supabase = createClient();
-    const { error: err } = await supabase
+    const supabase: any = createClient();
+    const { error: err }: { error: any } = await supabase
       .from('projects')
       .insert({ workspace_id: workspaceId, name: name.trim(), description: description.trim() || null });
 

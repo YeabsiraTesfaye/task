@@ -35,9 +35,9 @@ export function useOptimisticTask(initialTasks: TaskWithAssignee[]): UseOptimist
     setTasks((ts) => ts.map((t) => (t.id === id ? { ...t, ...patch } : t)));
 
     const supabase = createClient();
-    const { error } = await supabase
+    const { error } = await (supabase as any)
       .from('tasks')
-      .update(patch as Record<string, TaskStatus | string | null>)
+      .update(patch)
       .eq('id', id);
 
     if (error) {

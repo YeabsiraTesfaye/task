@@ -1,12 +1,19 @@
-import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { createClient } from '@supabase/supabase-js';
+declare namespace Deno {
+  const env: {
+    get(name: string): string | undefined;
+  };
 
+  function serve(
+    handler: (req: Request) => Response | Promise<Response>,
+  ): void;
+}
 const corsHeaders = {
   'Access-Control-Allow-Origin': '*',
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 };
 
-serve(async (req: Request) => {
+Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders });
   }
@@ -54,9 +61,13 @@ serve(async (req: Request) => {
       });
     }
 
-    // Fetch assignee names for all unique assignee IDs
-    const assigneeIds = [...new Set((tasks ?? []).map((t: { assignee_id: string | null }) => t.assignee_id).filter(Boolean))] as string[];
-
+    const assigneeIds = Array.from(
+      new Set(
+        (tasks ?? [])
+          .map((t: { assignee_id: string | null }) => t.assignee_id)
+          .filter((id): id is string => id !== null)
+      )
+    );
     const profileMap: Record<string, string> = {};
     if (assigneeIds.length > 0) {
       const { data: profiles } = await supabase

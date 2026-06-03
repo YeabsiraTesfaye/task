@@ -79,7 +79,7 @@ export function TaskList({
     if (!newTaskTitle.trim()) return;
     setCreatingTask(true);
 
-    const supabase = createClient();
+    const supabase: any = createClient();
     const { data, error } = await supabase
       .from('tasks')
       .insert({

@@ -12,17 +12,17 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     .select('workspace_id')
     .eq('user_id', user.id);
 
-  const workspaceIds = (memberships ?? []).map((m) => m.workspace_id);
+  const workspaceIds = (memberships ?? []).map((m: any) => m.workspace_id);
 
   const { data: workspacesData } = workspaceIds.length
     ? await supabase
-        .from('workspaces')
-        .select('id, name')
-        .in('id', workspaceIds)
-        .order('name')
+      .from('workspaces')
+      .select('id, name')
+      .in('id', workspaceIds)
+      .order('name')
     : { data: [] };
 
-  const { data: profile } = await supabase
+  const { data: profile }: { data: any } = await supabase
     .from('profiles')
     .select('full_name, avatar_url')
     .eq('id', user.id)
