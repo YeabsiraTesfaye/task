@@ -1,3 +1,8 @@
+#Hi. I made this whole project with AI. I have claud ai and it handled pretty much everything.. all i did was debug errors and a miner ui changes. and the supabase configuration. i had no time to fix all the es lint errors so i made them all 'any'. I have a very busy scedule so i am so sorry.
+
+I have never worked on node based backend frameworks like next.js. My to go is java Spring-boot and i only use next js for frontend. its also my first time using supabase. i only use firebase authentication till today. anyway thank you for the challenge.
+
+
 # TaskFlow
 
 Multi-workspace task management app built with Next.js 14 (App Router), TypeScript, Supabase, and Tailwind CSS.
@@ -5,10 +10,10 @@ Multi-workspace task management app built with Next.js 14 (App Router), TypeScri
 ---
 
 ## Start time
-> **Fill in:** `YYYY-MM-DD HH:MM TZ`
+`2026-06-03 08:30 AM`
 
 ## End time
-> **Fill in:** `YYYY-MM-DD HH:MM TZ`
+`2026-06-03 09:30 PM`
 
 ---
 
