@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Lora', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'DM Mono', monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #f8f6f3;
+    color: #0f0e0d;
+  }
+
+  ::selection {
+    background-color: #fef3c7;
+    color: #0f0e0d;
+  }
+}
+
+@layer components {
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      #ede9e3 25%,
+      #e5e0d9 50%,
+      #ede9e3 75%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.8s ease-in-out infinite;
+  }
+
+  .focus-ring {
+    @apply outline-none ring-2 ring-amber-brand ring-offset-2 ring-offset-canvas;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-ink text-canvas font-body font-medium text-sm
+    hover:bg-ink-soft transition-colors duration-150 focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2
+    disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-canvas-warm text-ink font-body font-medium text-sm
+    border border-canvas-warm hover:border-ink-faint transition-colors duration-150 focus:outline-none focus:ring-2
+    focus:ring-ink focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-3 py-1.5 rounded-md text-ink-muted font-body text-sm
+    hover:text-ink hover:bg-canvas-warm transition-colors duration-150 focus:outline-none focus:ring-2
+    focus:ring-ink focus:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .input {
+    @apply w-full px-3 py-2 rounded-lg border border-canvas-warm bg-white text-ink text-sm font-body
+    placeholder:text-ink-faint transition-colors duration-150
+    hover:border-ink-faint
+    focus:outline-none focus:border-ink focus:ring-1 focus:ring-ink;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border border-canvas-warm shadow-card;
+  }
+
+  .card-hover {
+    @apply card hover:shadow-card-hover hover:border-ink-faint transition-all duration-200;
+  }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4cfc9;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b3ad;
+}
